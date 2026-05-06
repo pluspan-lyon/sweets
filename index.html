@@ -4,58 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ご利用アンケート</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-  <div class="container">
-
-    <!-- ロゴ -->
+  <main class="container">
     <img src="logo.png" alt="ロゴ" class="logo">
 
-    <!-- タイトル -->
     <h1>🍞 本日のご利用、いかがでしたか？</h1>
-    <p class="subtext">
-      よろしければ感想を教えてください☺️
-    </p>
+    <p class="subtext">よろしければ感想を教えてください☺️</p>
+    <p class="message">スタッフ一同、ひとつひとつ丁寧に焼き上げています。</p>
 
-    <p class="message">
-      スタッフ一同、ひとつひとつ丁寧に焼き上げています。
-    </p>
+    <section class="intro">
+      <p class="thanks-title">ありがとうございます☺️</p>
+      <p class="thanks-text">実際に感じたことを、率直にお聞かせください。</p>
+    </section>
 
-    <!-- 星評価 -->
-    <div class="stars">
-      <span class="star" data-value="1">★</span>
-      <span class="star" data-value="2">★</span>
-      <span class="star" data-value="3">★</span>
-      <span class="star" data-value="4">★</span>
-      <span class="star" data-value="5">★</span>
-    </div>
+    <section class="card google-card">
+      <p class="card-title">📍 Googleマップに口コミを書く</p>
+      <p class="card-text">実際に感じたことを、率直にご投稿ください。</p>
 
-    <!-- 高評価 -->
-    <div id="good" class="hidden">
-      <p>ありがとうございます☺️</p>
-      <p>そのご意見を口コミでいただけると嬉しいです🙏</p>
-      <p class="note">※30秒ほどで終わります</p>
-
-      <a href="https://g.page/r/CaR9naAbqOX2EBM/review" target="_blank" class="btn">
+      <a
+        id="googleReviewBtn"
+        href="https://g.page/r/CaR9naAbqOX2EBM/review"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-google"
+      >
         口コミを書く
       </a>
-    </div>
 
-    <!-- 低評価 -->
-    <div id="bad" class="hidden">
-      <p>貴重なご意見ありがとうございます。</p>
-      <p>より良いお店づくりのため、<br>教えていただけると助かります🙏</p>
-      <p class="note">※匿名でも大丈夫です</p>
+      <p class="note">※外部サイト（Googleマップ）へ移動します</p>
+    </section>
+
+    <div class="divider"><span>または</span></div>
+
+    <section class="card feedback-card">
+      <p class="card-title">💬 店舗へ直接ご意見を送る</p>
+      <p class="card-text">
+        味・接客・品揃えなど、どんなことでも大丈夫です。<br>
+        より良いお店づくりの参考にさせていただきます。
+      </p>
 
       <textarea id="feedback" placeholder="ご意見を入力してください"></textarea>
-      <button id="sendBtn" class="btn">送信する</button>
-    </div>
+      <button id="sendBtn" class="btn btn-secondary">ご意見を送信する</button>
 
-  </div>
+      <p class="note">※こちらは店舗に直接届くご意見フォームです</p>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>

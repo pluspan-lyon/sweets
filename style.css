@@ -1,183 +1,222 @@
-/* リセット＆ズレ防止（超重要） */
 * {
   box-sizing: border-box;
 }
 
-/* 全体 */
 body {
-  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
   background: #fdf8f2;
   margin: 0;
   padding: 0;
+  color: #5c4033;
 }
 
-/* コンテナ */
 .container {
-  max-width: 420px;
-  width: 100%;
-  margin: 40px auto;
-  padding: 25px;
+  max-width: 520px;
+  width: calc(100% - 24px);
+  margin: 36px auto;
+  padding: 32px 24px;
   background: #fffaf3;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
   text-align: center;
   overflow: hidden;
 }
 
-/* ロゴ */
 .logo {
-  width: 120px;
-  margin-bottom: 15px;
+  width: 128px;
+  margin-bottom: 28px;
 }
 
-/* テキスト */
 h1 {
-  font-size: 18px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin: 0 0 14px;
   color: #5c4033;
+  line-height: 1.5;
 }
 
 .subtext {
-  font-size: 13px;
+  font-size: 14px;
   color: #8c6b4f;
+  margin: 0 0 16px;
 }
 
 .message {
-  font-size: 12px;
+  font-size: 13px;
   color: #a1887f;
-  margin-bottom: 15px;
+  margin: 0 0 28px;
+  line-height: 1.8;
+}
+
+.intro {
+  margin: 0 0 22px;
+}
+
+.thanks-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #3f2d25;
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.thanks-text {
+  font-size: 15px;
+  color: #5c4033;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.card {
+  width: 100%;
+  margin: 18px auto 0;
+  padding: 20px 18px;
+  border: 1px solid #ecd8bf;
+  border-radius: 16px;
+  background: #fffdf9;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #5c4033;
+  margin: 0 0 9px;
+  line-height: 1.5;
+}
+
+.card-text {
+  font-size: 14px;
+  color: #7d6252;
+  line-height: 1.8;
+  margin: 0 0 14px;
 }
 
 .note {
   font-size: 12px;
   color: #a1887f;
+  margin: 12px 0 0;
+  line-height: 1.6;
+  text-align: center;
 }
 
-/* 星 */
-.stars {
-  font-size: 38px;
-  margin: 20px 0;
-}
-
-.star {
-  color: #e0d5c3;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.star.active {
-  color: #f7b731;
-}
-
-.star:hover {
-  transform: scale(1.1);
-}
-
-/* 入力欄（ズレ完全対策済み） */
-textarea {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  margin: 10px auto 0;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #e0d5c3;
-  background: #fff;
+.divider {
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #8c6b4f;
   font-size: 14px;
 }
 
-/* ボタン */
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e5d2bb;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  margin: 14px auto 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #e0d5c3;
+  background: #fff;
+  color: #5c4033;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  text-align: center;
+}
+
+textarea::placeholder {
+  color: #a99a8f;
+}
+
 .btn {
   display: block;
   width: 100%;
-  max-width: 360px;
-  margin: 15px auto 0;
-  padding: 14px;
-  background: #d9a066;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
+  margin: 16px auto 0;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
   cursor: pointer;
   transition: 0.2s;
-}
-
-.btn:hover {
-  background: #c68c52;
-}
-
-/* 非表示 */
-.hidden {
-  display: none;
-}
-
-a {
   text-decoration: none;
 }
 
-a button {
-  cursor: pointer;
+.btn-google {
+  background: #d9a066;
+  color: #fff;
+  border: 1px solid #d9a066;
 }
 
----
+.btn-secondary {
+  background: #fff;
+  color: #d18f4f;
+  border: 1px solid #d9a066;
+}
 
-/* 📱 スマホ対応 */
+.btn:hover {
+  opacity: 0.88;
+}
+
 @media (max-width: 480px) {
-
   .container {
-    margin: 20px 12px;
-    padding: 20px 15px;
-    border-radius: 12px;
+    margin: 18px 12px;
+    padding: 28px 16px;
+    border-radius: 16px;
   }
 
   .logo {
-    width: 100px;
+    width: 112px;
+    margin-bottom: 24px;
   }
 
   h1 {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .subtext {
-    font-size: 12px;
-  }
-
-  .message {
-    font-size: 11px;
-  }
-
-  .stars {
-    font-size: 34px;
-  }
-
-  textarea {
-    max-width: 100%;
-    height: 90px;
     font-size: 13px;
   }
 
-  .btn {
-    max-width: 100%;
+  .message {
+    font-size: 12px;
+    margin-bottom: 24px;
+  }
+
+  .thanks-title {
+    font-size: 18px;
+  }
+
+  .thanks-text {
     font-size: 14px;
-    padding: 12px;
-  }
-}
-
----
-
-/* 💻 タブレット以上 */
-@media (min-width: 768px) {
-
-  .container {
-    max-width: 500px;
-    padding: 30px;
   }
 
-  .stars {
-    font-size: 42px;
+  .card {
+    padding: 18px 14px;
   }
 
-  h1 {
-    font-size: 20px;
+  .card-title {
+    font-size: 16px;
+  }
+
+  .card-text {
+    font-size: 13px;
+  }
+
+  textarea {
+    min-height: 112px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 14px;
   }
 }
